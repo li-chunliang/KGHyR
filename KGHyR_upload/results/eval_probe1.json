@@ -1,0 +1,50 @@
+{
+  "config": {
+    "n": 40,
+    "hops": "1",
+    "methods": "kghyr,astar,llm_beam",
+    "tag": "probe1",
+    "budget": 200,
+    "no_llm": false,
+    "params": ""
+  },
+  "summary": {
+    "kghyr": {
+      "1hop": {
+        "n": 40,
+        "hits1": 32.5,
+        "f1": 32.5,
+        "exp": 102,
+        "ms": 5.2,
+        "abstain": 25.0
+      }
+    },
+    "astar": {
+      "1hop": {
+        "n": 40,
+        "hits1": 52.5,
+        "f1": 51.67,
+        "exp": 1,
+        "ms": 0.8,
+        "abstain": 0.0
+      }
+    },
+    "llm_beam": {
+      "1hop": {
+        "n": 40,
+        "hits1": 42.5,
+        "f1": 44.06,
+        "exp": 7.5,
+        "ms": 0.2,
+        "abstain": 0.0
+      }
+    }
+  },
+  "prior": {
+    "ece_raw": 0.2803,
+    "ece_calibrated": 0.1594,
+    "edges": 300
+  },
+  "elapsed_s": 45.1,
+  "llm_calls": 40
+}

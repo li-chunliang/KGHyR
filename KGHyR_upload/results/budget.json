@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "hop": 2,
+      "budget": 40,
+      "n": 60,
+      "hits1": 23.33,
+      "expansions": 38.2,
+      "ms": 8.4,
+      "abstain": 0.0
+    },
+    {
+      "hop": 2,
+      "budget": 80,
+      "n": 60,
+      "hits1": 23.33,
+      "expansions": 50.4,
+      "ms": 12.4,
+      "abstain": 0.0
+    },
+    {
+      "hop": 2,
+      "budget": 120,
+      "n": 60,
+      "hits1": 23.33,
+      "expansions": 71.2,
+      "ms": 11.9,
+      "abstain": 0.0
+    },
+    {
+      "hop": 2,
+      "budget": 200,
+      "n": 60,
+      "hits1": 23.33,
+      "expansions": 111.2,
+      "ms": 12.8,
+      "abstain": 0.0
+    },
+    {
+      "hop": 2,
+      "budget": 320,
+      "n": 60,
+      "hits1": 23.33,
+      "expansions": 171.2,
+      "ms": 14.4,
+      "abstain": 0.0
+    },
+    {
+      "hop": 2,
+      "budget": 480,
+      "n": 60,
+      "hits1": 23.33,
+      "expansions": 251.2,
+      "ms": 16.2,
+      "abstain": 0.0
+    },
+    {
+      "hop": 3,
+      "budget": 40,
+      "n": 60,
+      "hits1": 3.33,
+      "expansions": 56.2,
+      "ms": 26.7,
+      "abstain": 0.0
+    },
+    {
+      "hop": 3,
+      "budget": 80,
+      "n": 60,
+      "hits1": 3.33,
+      "expansions": 79.7,
+      "ms": 30.8,
+      "abstain": 0.0
+    },
+    {
+      "hop": 3,
+      "budget": 120,
+      "n": 60,
+      "hits1": 3.33,
+      "expansions": 119.5,
+      "ms": 38.3,
+      "abstain": 0.0
+    },
+    {
+      "hop": 3,
+      "budget": 200,
+      "n": 60,
+      "hits1": 3.33,
+      "expansions": 197.5,
+      "ms": 49.8,
+      "abstain": 0.0
+    },
+    {
+      "hop": 3,
+      "budget": 320,
+      "n": 60,
+      "hits1": 3.33,
+      "expansions": 312.8,
+      "ms": 73.0,
+      "abstain": 0.0
+    },
+    {
+      "hop": 3,
+      "budget": 480,
+      "n": 60,
+      "hits1": 3.33,
+      "expansions": 465.6,
+      "ms": 92.5,
+      "abstain": 0.0
+    }
+  ],
+  "budgets": [
+    40,
+    80,
+    120,
+    200,
+    320,
+    480
+  ],
+  "elapsed_s": 24.2
+}

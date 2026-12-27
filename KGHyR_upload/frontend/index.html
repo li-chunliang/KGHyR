@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>KGHyR · 知识图谱多跳推理演示</title>
+<script src="/static/vendor/vue.global.prod.js"></script>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --line: #e3e6ec; --ink: #1f2430; --muted: #6b7280;
+    --brand: #2f6fed; --warn: #e4572e; --ok: #1f9d6b; --path: #f59f00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+  header { padding: 14px 22px; background: #fff; border-bottom: 1px solid var(--line);
+           display: flex; align-items: baseline; gap: 12px; }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: .3px; }
+  header .sub { color: var(--muted); font-size: 12.5px; }
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 16px; padding: 16px 22px 28px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card h2 { font-size: 13px; margin: 0 0 12px; color: var(--muted); font-weight: 600; letter-spacing: .4px; }
+  label { display: block; font-size: 12.5px; color: var(--muted); margin: 10px 0 4px; }
+  input, select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px;
+                  font-size: 13px; background: #fff; color: var(--ink); }
+  textarea { width: 100%; min-height: 62px; padding: 8px 10px; border: 1px solid var(--line);
+             border-radius: 7px; font-size: 13px; resize: vertical; font-family: inherit; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  button { cursor: pointer; border: none; border-radius: 8px; padding: 9px 12px; font-size: 13px;
+           background: var(--brand); color: #fff; }
+  button.ghost { background: #eef2ff; color: var(--brand); }
+  button:disabled { opacity: .55; cursor: default; }
+  .preset { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .preset span { font-size: 11.5px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 20px;
+                 cursor: pointer; color: var(--muted); }
+  .preset span:hover { border-color: var(--brand); color: var(--brand); }
+  .switch { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px;
+            color: var(--muted); margin-top: 10px; }
+  .answer { display: flex; align-items: center; gap: 14px; }
+  .answer .ent { font-size: 20px; font-weight: 600; }
+  .bar { height: 7px; background: #eef0f4; border-radius: 6px; overflow: hidden; width: 190px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg,#2f6fed,#4dabf7); }
+  .tag { font-size: 11.5px; padding: 3px 8px; border-radius: 20px; }
+  .tag.ok { background: #e7f7ef; color: var(--ok); }
+  .tag.bad { background: #fdecea; color: var(--warn); }
+  .muted { color: var(--muted); font-size: 12px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .stat { background: #fafbfd; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .stat b { display: block; font-size: 15px; }
+  .stat span { font-size: 11.5px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cols h3 { font-size: 13px; margin: 0 0 8px; }
+  .bad-edge { stroke: var(--warn) !important; stroke-dasharray: 5 4; }
+  .metrics { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+  .metrics b { color: var(--ink); }
+  .hint { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+  .err { color: var(--warn); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>KGHyR</h1>
+    <div class="sub">知识图谱多跳推理 · A*/MCTS 双引擎 + 小样本校准 + 遗传算法 + 大模型关系先验</div>
+  </header>
+
+  <main>
+    <!-- ---------------- 左：参数面板 ---------------- -->
+    <section class="card">
+      <h2>问题输入与参数</h2>
+      <label>问题（实体用 [ ] 标出）</label>
+      <textarea v-model="question" placeholder="例：who starred in [Wild Geese II]"></textarea>
+      <label>主题实体</label>
+      <input v-model="topic" placeholder="例：Wild Geese II" />
+      <div class="row" style="margin-top:10px">
+        <div>
+          <label>跳数预算</label>
+          <select v-model.number="hop"><option :value="1">1 跳</option><option :value="2">2 跳</option><option :value="3">3 跳</option></select>
+        </div>
+        <div>
+          <label>扩展预算 B</label>
+          <select v-model.number="budget"><option :value="100">100</option><option :value="200">200</option><option :value="400">400</option></select>
+        </div>
+      </div>
+      <div class="switch"><span>使用 GA-Opt 进化参数</span><input type="checkbox" v-model="useGa" /></div>
+      <div class="switch"><span>接地校验 + 选择性拒答</span><input type="checkbox" v-model="useCheck" /></div>
+      <div class="row" style="margin-top:14px">
+        <button @click="ask" :disabled="loading">{{ loading ? '推理中…' : '开始推理' }}</button>
+        <button class="ghost" @click="compare" :disabled="loading">对比模式</button>
+      </div>
+      <div class="preset">
+        <span v-for="p in presets" :key="p.q" @click="usePreset(p)">{{ p.label }}</span>
+      </div>
+      <p class="hint">对比模式左栏为“未校准的 LLM 先验 + 贪心检索”，右栏为完整 KGHyR；红虚线表示该答案在库中找不到支持路径。</p>
+      <p class="err" v-if="error">{{ error }}</p>
+    </section>
+
+    <!-- ---------------- 右：结果 ---------------- -->
+    <section style="display:flex;flex-direction:column;gap:16px">
+      <!-- 单栏结果 -->
+      <div class="card" v-if="!mode">
+        <h2>答案卡片</h2>
+        <div v-if="result && result.answers.length" class="answer">
+          <div class="ent">{{ result.answers[0].entity }}</div>
+          <div class="bar"><i :style="{width: Math.min(100, result.answers[0].score*100) + '%'}"></i></div>
+          <div class="tag ok" v-if="result.answers[0].supported">证据充分</div>
+          <div class="tag bad" v-else>证据不足</div>
+          <div class="muted">计划关系：{{ (result.plan.relations||[]).join(' → ') || '—' }}</div>
+        </div>
+        <div v-else-if="result" class="muted">无满足接地约束的答案，系统拒答。</div>
+        <div v-else class="muted">输入问题后点击“开始推理”。</div>
+
+        <div class="stats" v-if="result">
+          <div class="stat"><b>{{ result.stats.expansions }}</b><span>扩展节点</span></div>
+          <div class="stat"><b>{{ result.stats.latency_ms }} ms</b><span>搜索引擎耗时</span></div>
+          <div class="stat"><b>{{ result.stats.llm_calls }}</b><span>LLM 调用</span></div>
+          <div class="stat"><b>{{ result.stats.candidates }}</b><span>候选答案</span></div>
+        </div>
+      </div>
+
+      <!-- 路径图 -->
+      <div class="card">
+        <h2>推理路径</h2>
+        <div v-if="mode" class="cols">
+          <div>
+            <h3>未校准先验 + 贪心</h3>
+            <svg viewBox="0 0 520 150" style="width:100%;height:150px">
+              <path-graph :path="mode.raw.best_path" :bad="unsupported(mode.raw)"></path-graph>
+            </svg>
+            <div class="muted">{{ ansText(mode.raw) }}</div>
+          </div>
+          <div>
+            <h3>KGHyR（完整框架）</h3>
+            <svg viewBox="0 0 520 150" style="width:100%;height:150px">
+              <path-graph :path="mode.full.best_path" :bad="unsupported(mode.full)"></path-graph>
+            </svg>
+            <div class="muted">{{ ansText(mode.full) }}</div>
+          </div>
+        </div>
+        <template v-else>
+          <svg viewBox="0 0 760 160" style="width:100%;height:160px">
+            <path-graph :path="result ? result.best_path : []" :bad="result ? unsupported(result) : false"></path-graph>
+          </svg>
+          <div class="muted" v-if="!result || !result.best_path.length">尚未产生路径。</div>
+        </template>
+      </div>
+
+      <!-- 候选与指标 -->
+      <div class="cols">
+        <div class="card">
+          <h2>候选答案（路径打分）</h2>
+          <table v-if="result && result.answers.length">
+            <tr><th>实体</th><th>分数</th><th>接地</th></tr>
+            <tr v-for="a in result.answers" :key="a.entity">
+              <td>{{ a.entity }}</td><td>{{ a.score }}</td>
+              <td><span class="tag" :class="a.supported ? 'ok' : 'bad'">{{ a.supported ? '通过' : '未通过' }}</span></td>
+            </tr>
+          </table>
+          <div class="muted" v-else>—</div>
+        </div>
+        <div class="card">
+          <h2>离线评测快照（MetaQA 测试集）</h2>
+          <div class="metrics" v-if="metrics['kghyr']">
+            <div>KGHyR Hits@1：<b>{{ h1('kghyr',1) }} / {{ h1('kghyr',2) }} / {{ h1('kghyr',3) }}</b>（1/2/3 跳）</div>
+          </div>
+          <table v-if="metrics['kg_hyr'] || metrics['kghyr']">
+            <tr><th>方法</th><th>1-hop</th><th>2-hop</th><th>3-hop</th></tr>
+            <tr v-for="(v,k) in metrics" :key="k">
+              <td>{{ k }}</td>
+              <td>{{ v['1hop'] ? v['1hop'].hits1 : '—' }}</td>
+              <td>{{ v['2hop'] ? v['2hop'].hits1 : '—' }}</td>
+              <td>{{ v['3hop'] ? v['3hop'].hits1 : '—' }}</td>
+            </tr>
+          </table>
+          <div class="muted" v-else>运行 experiments/run_eval.py 后此处显示结果。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const PathGraph = {
+  props: ['path', 'bad'],
+  template: `
+    <g>
+      <template v-if="nodes.length">
+        <g v-for="(n,i) in nodes" :key="i">
+          <rect :x="n.x-58" :y="n.y-15" width="116" height="30" rx="15"
+                :fill="i===0?'#eef1f6':(i===nodes.length-1?'#fff4e6':'#f5f8ff')"
+                :stroke="i===nodes.length-1&&bad?'#e4572e':(i===0?'#c9d1e0':'#b9cdf5')"
+                :stroke-dasharray="i===nodes.length-1&&bad?'5 4':''"/>
+          <text :x="n.x" :y="n.y+4" text-anchor="middle" font-size="11.5"
+                :fill="i===nodes.length-1&&bad?'#e4572e':'#1f2430'">{{ short(n.label) }}</text>
+        </g>
+        <g v-for="(e,i) in edges" :key="'e'+i">
+          <line :x1="e.x1" :y1="e.y1" :x2="e.x2" :y2="e.y2" stroke="#c9d1e0" stroke-width="1.6"/>
+          <text :x="(e.x1+e.x2)/2" :y="e.y1-7" text-anchor="middle" font-size="10" fill="#6b7280">{{ e.rel }}</text>
+        </g>
+        <g v-if="bad && nodes.length>1">
+          <ellipse :cx="nodes[nodes.length-1].x" :cy="nodes[nodes.length-1].y" rx="66" ry="24"
+                   fill="none" stroke="#e4572e" stroke-width="1.4" stroke-dasharray="5 4"/>
+        </g>
+      </template>
+      <text v-else x="380" y="80" text-anchor="middle" font-size="12" fill="#9aa1ad">暂无路径</text>
+    </g>`,
+  computed: {
+    nodes() {
+      const p = this.path || [];
+      if (!p.length) return [];
+      const labels = [p[0].entity].concat(p.map(s => s.entity));
+      const n = labels.length, span = 700, x0 = 60;
+      const gap = n > 1 ? (span - 40) / (n - 1) : 0;
+      return labels.map((l, i) => ({ label: l, x: x0 + i * gap, y: 82 + (i % 2 ? -14 : 14) }));
+    },
+    edges() {
+      const ns = this.nodes, p = this.path || [];
+      return p.map((s, i) => ({ x1: ns[i].x, y1: ns[i].y, x2: ns[i + 1].x, y2: ns[i + 1].y, rel: s.relation }));
+    }
+  },
+  methods: { short(s) { return s && s.length > 15 ? s.slice(0, 14) + '…' : s; } }
+};
+
+Vue.createApp({
+  components: { PathGraph },
+  data() {
+    return {
+      question: 'who starred in [Wild Geese II]',
+      topic: 'Wild Geese II',
+      hop: 1, budget: 200, useGa: true, useCheck: true,
+      loading: false, error: '', result: null, mode: null, metrics: {},
+      presets: [
+        { q: 'who starred in [Wild Geese II]', t: 'Wild Geese II', h: 1, label: '1 跳 · 演员' },
+        { q: 'what movies did [Tom Hanks] star in', t: 'Tom Hanks', h: 1, label: '1 跳 · 反向' },
+        { q: 'who directed the movies that [Meg Ryan] starred in', t: 'Meg Ryan', h: 2, label: '2 跳 · 导演' },
+        { q: 'the films that share directors with the film [Catch Me If You Can] were in which languages', t: 'Catch Me If You Can', h: 3, label: '3 跳 · 语言' }
+      ]
+    };
+  },
+  mounted() { this.loadMetrics(); },
+  methods: {
+    async loadMetrics() {
+      try { const r = await fetch('/api/metrics'); const d = await r.json(); this.metrics = d.summary || {}; } catch (e) {}
+    },
+    usePreset(p) { this.question = p.q; this.topic = p.t; this.hop = p.h; },
+    body() { return { question: this.question, topic: this.topic, hop: this.hop, budget: this.budget, use_ga: this.useGa, use_check: this.useCheck }; },
+    async ask() {
+      this.loading = true; this.error = ''; this.mode = null;
+      try {
+        const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(this.body()) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        this.result = await r.json();
+      } catch (e) { this.error = '请求失败：' + e.message; } finally { this.loading = false; }
+    },
+    async compare() {
+      this.loading = true; this.error = '';
+      try {
+        const r = await fetch('/api/compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(this.body()) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        this.mode = await r.json();
+        this.result = this.mode.full;
+      } catch (e) { this.error = '请求失败：' + e.message; } finally { this.loading = false; }
+    },
+    unsupported(res) {
+      return !res || !res.answers || !res.answers.length || !res.answers[0].supported;
+    },
+    ansText(res) {
+      if (!res || !res.answers || !res.answers.length) return '（无答案 / 拒答）';
+      return '答案：' + res.answers[0].entity + ' · 置信度 ' + res.answers[0].score + ' · 扩展 ' + res.stats.expansions + ' 节点 · ' + res.stats.latency_ms + ' ms';
+    },
+    h1(m, hop) { const v = this.metrics[m] && this.metrics[m][hop + 'hop']; return v ? v.hits1 : '—'; }
+  }
+}).mount('#app');
+</script>
+</body>
+</html>

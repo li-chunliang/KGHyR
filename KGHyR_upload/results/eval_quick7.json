@@ -1,0 +1,135 @@
+{
+  "config": {
+    "n": 100,
+    "hops": "1,2,3",
+    "methods": "kghyr,llm_beam,astar,mcts",
+    "tag": "quick7",
+    "budget": 200,
+    "params": ""
+  },
+  "summary": {
+    "kghyr": {
+      "1hop": {
+        "n": 100,
+        "hits1": 39.0,
+        "f1": 35.82,
+        "exp": 183.8,
+        "ms": 59.5,
+        "abstain": 0.0,
+        "conform": 44.74
+      },
+      "2hop": {
+        "n": 100,
+        "hits1": 7.0,
+        "f1": 6.49,
+        "exp": 152.5,
+        "ms": 71.2,
+        "abstain": 0.0,
+        "conform": 18.62
+      },
+      "3hop": {
+        "n": 100,
+        "hits1": 22.0,
+        "f1": 19.43,
+        "exp": 197.8,
+        "ms": 61.4,
+        "abstain": 0.0,
+        "conform": 37.52
+      }
+    },
+    "llm_beam": {
+      "1hop": {
+        "n": 100,
+        "hits1": 13.0,
+        "f1": 10.19,
+        "exp": 2997.7,
+        "ms": 29.9,
+        "abstain": 0.0,
+        "conform": 47.7
+      },
+      "2hop": {
+        "n": 100,
+        "hits1": 21.0,
+        "f1": 19.56,
+        "exp": 3058.3,
+        "ms": 34.3,
+        "abstain": 0.0,
+        "conform": 26.67
+      },
+      "3hop": {
+        "n": 100,
+        "hits1": 21.0,
+        "f1": 14.8,
+        "exp": 2358.9,
+        "ms": 24.6,
+        "abstain": 0.0,
+        "conform": 39.95
+      }
+    },
+    "astar": {
+      "1hop": {
+        "n": 100,
+        "hits1": 33.0,
+        "f1": 33.59,
+        "exp": 142.0,
+        "ms": 51.9,
+        "abstain": 0.0,
+        "conform": 49.72
+      },
+      "2hop": {
+        "n": 100,
+        "hits1": 7.0,
+        "f1": 5.51,
+        "exp": 55.3,
+        "ms": 35.6,
+        "abstain": 0.0,
+        "conform": 19.19
+      },
+      "3hop": {
+        "n": 100,
+        "hits1": 21.0,
+        "f1": 15.96,
+        "exp": 170.1,
+        "ms": 61.3,
+        "abstain": 0.0,
+        "conform": 43.91
+      }
+    },
+    "mcts": {
+      "1hop": {
+        "n": 100,
+        "hits1": 49.0,
+        "f1": 44.05,
+        "exp": 200.0,
+        "ms": 23.8,
+        "abstain": 0.0,
+        "conform": 43.47
+      },
+      "2hop": {
+        "n": 100,
+        "hits1": 5.0,
+        "f1": 8.92,
+        "exp": 200,
+        "ms": 27.3,
+        "abstain": 0.0,
+        "conform": 14.3
+      },
+      "3hop": {
+        "n": 100,
+        "hits1": 26.0,
+        "f1": 14.61,
+        "exp": 200,
+        "ms": 26.3,
+        "abstain": 0.0,
+        "conform": 37.76
+      }
+    }
+  },
+  "prior": {
+    "ece_raw": 0.3658,
+    "ece_calibrated": 0.3222,
+    "edges": 1360
+  },
+  "elapsed_s": 56.1,
+  "llm_calls": 0
+}

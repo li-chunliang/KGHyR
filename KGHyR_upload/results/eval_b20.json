@@ -1,0 +1,30 @@
+{
+  "config": {
+    "n": 100,
+    "hops": "2",
+    "methods": "kghyr",
+    "tag": "b20",
+    "budget": 200,
+    "params": "results\\p_beam20.json"
+  },
+  "summary": {
+    "kghyr": {
+      "2hop": {
+        "n": 100,
+        "hits1": 10.0,
+        "f1": 15.5,
+        "exp": 155.9,
+        "ms": 78.3,
+        "abstain": 0.0,
+        "conform": 12.28
+      }
+    }
+  },
+  "prior": {
+    "ece_raw": 0.2814,
+    "ece_calibrated": 0.2302,
+    "edges": 277
+  },
+  "elapsed_s": 8.8,
+  "llm_calls": 0
+}

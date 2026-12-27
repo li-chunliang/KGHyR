@@ -1,0 +1,16 @@
+{
+  "questions": 50,
+  "edges": 5328,
+  "holdout": 1066,
+  "positive_rate": 0.4139,
+  "ece_raw": 0.2347,
+  "ece_cal": 0.0898,
+  "acc_raw": 68.1,
+  "acc_cal": 74.0,
+  "raw_values": [
+    0.05,
+    0.85
+  ],
+  "freq@0.05": 0.287,
+  "freq@0.85": 0.619
+}

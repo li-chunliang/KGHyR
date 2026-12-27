@@ -1,0 +1,229 @@
+{
+  "config": {
+    "n": 300,
+    "hops": "1,2,3",
+    "methods": "bfs_subgraph,transe_beam,llm_beam,astar,mcts,kghyr",
+    "tag": "main",
+    "budget": 200,
+    "params": ""
+  },
+  "summary": {
+    "bfs_subgraph": {
+      "1hop": {
+        "n": 300,
+        "hits1": 34.33,
+        "f1": 30.61,
+        "exp": 5345.5,
+        "ms": 10.4,
+        "abstain": 0.0,
+        "conform": 12.56,
+        "pool_hit": 100.0,
+        "pool_n": 907.4
+      },
+      "2hop": {
+        "n": 300,
+        "hits1": 0.67,
+        "f1": 0.73,
+        "exp": 6036.4,
+        "ms": 6.2,
+        "abstain": 0.0,
+        "conform": 5.4,
+        "pool_hit": 100.0,
+        "pool_n": 530.2
+      },
+      "3hop": {
+        "n": 300,
+        "hits1": 9.67,
+        "f1": 5.11,
+        "exp": 5170.9,
+        "ms": 14.4,
+        "abstain": 0.0,
+        "conform": 10.31,
+        "pool_hit": 100.0,
+        "pool_n": 1134.5
+      }
+    },
+    "transe_beam": {
+      "1hop": {
+        "n": 300,
+        "hits1": 19.67,
+        "f1": 24.44,
+        "exp": 1623.4,
+        "ms": 11.9,
+        "abstain": 0.0,
+        "conform": 5.33,
+        "pool_hit": 89.67,
+        "pool_n": 14.3
+      },
+      "2hop": {
+        "n": 300,
+        "hits1": 11.0,
+        "f1": 13.13,
+        "exp": 1004.9,
+        "ms": 7.2,
+        "abstain": 0.0,
+        "conform": 3.85,
+        "pool_hit": 57.67,
+        "pool_n": 13.7
+      },
+      "3hop": {
+        "n": 300,
+        "hits1": 5.67,
+        "f1": 3.61,
+        "exp": 1541.8,
+        "ms": 10.9,
+        "abstain": 0.0,
+        "conform": 3.6,
+        "pool_hit": 38.0,
+        "pool_n": 15.1
+      }
+    },
+    "llm_beam": {
+      "1hop": {
+        "n": 300,
+        "hits1": 15.33,
+        "f1": 13.58,
+        "exp": 3050.5,
+        "ms": 31.9,
+        "abstain": 0.0,
+        "conform": 46.1,
+        "pool_hit": 97.0,
+        "pool_n": 15.6
+      },
+      "2hop": {
+        "n": 300,
+        "hits1": 23.33,
+        "f1": 21.71,
+        "exp": 2833.4,
+        "ms": 29.1,
+        "abstain": 0.0,
+        "conform": 30.72,
+        "pool_hit": 82.67,
+        "pool_n": 14.3
+      },
+      "3hop": {
+        "n": 300,
+        "hits1": 20.67,
+        "f1": 13.62,
+        "exp": 2442.9,
+        "ms": 26.3,
+        "abstain": 0.0,
+        "conform": 42.23,
+        "pool_hit": 56.33,
+        "pool_n": 15.9
+      }
+    },
+    "astar": {
+      "1hop": {
+        "n": 300,
+        "hits1": 36.0,
+        "f1": 35.16,
+        "exp": 140.5,
+        "ms": 56.4,
+        "abstain": 0.0,
+        "conform": 46.1,
+        "pool_hit": 99.67,
+        "pool_n": 841.1
+      },
+      "2hop": {
+        "n": 300,
+        "hits1": 6.67,
+        "f1": 6.44,
+        "exp": 50.6,
+        "ms": 37.9,
+        "abstain": 0.0,
+        "conform": 16.43,
+        "pool_hit": 100.0,
+        "pool_n": 691.1
+      },
+      "3hop": {
+        "n": 300,
+        "hits1": 20.33,
+        "f1": 13.22,
+        "exp": 173.0,
+        "ms": 67.1,
+        "abstain": 0.0,
+        "conform": 46.55,
+        "pool_hit": 99.67,
+        "pool_n": 897.9
+      }
+    },
+    "mcts": {
+      "1hop": {
+        "n": 300,
+        "hits1": 46.0,
+        "f1": 43.87,
+        "exp": 200.0,
+        "ms": 26.0,
+        "abstain": 0.0,
+        "conform": 36.79,
+        "pool_hit": 99.67,
+        "pool_n": 81.6
+      },
+      "2hop": {
+        "n": 300,
+        "hits1": 6.33,
+        "f1": 10.05,
+        "exp": 200.0,
+        "ms": 28.6,
+        "abstain": 0.0,
+        "conform": 15.85,
+        "pool_hit": 99.33,
+        "pool_n": 69.8
+      },
+      "3hop": {
+        "n": 300,
+        "hits1": 23.0,
+        "f1": 13.36,
+        "exp": 200.0,
+        "ms": 28.2,
+        "abstain": 0.0,
+        "conform": 38.1,
+        "pool_hit": 96.0,
+        "pool_n": 106.2
+      }
+    },
+    "kghyr": {
+      "1hop": {
+        "n": 300,
+        "hits1": 39.33,
+        "f1": 37.7,
+        "exp": 183.7,
+        "ms": 65.2,
+        "abstain": 0.0,
+        "conform": 41.72,
+        "pool_hit": 100.0,
+        "pool_n": 566.5
+      },
+      "2hop": {
+        "n": 300,
+        "hits1": 5.33,
+        "f1": 7.51,
+        "exp": 151.6,
+        "ms": 73.9,
+        "abstain": 0.0,
+        "conform": 16.47,
+        "pool_hit": 100.0,
+        "pool_n": 596.5
+      },
+      "3hop": {
+        "n": 300,
+        "hits1": 20.0,
+        "f1": 14.55,
+        "exp": 197.2,
+        "ms": 64.2,
+        "abstain": 0.0,
+        "conform": 40.21,
+        "pool_hit": 98.67,
+        "pool_n": 530.6
+      }
+    }
+  },
+  "prior": {
+    "ece_raw": 0.3658,
+    "ece_calibrated": 0.3222,
+    "edges": 1360
+  },
+  "elapsed_s": 195.7,
+  "llm_calls": 0
+}

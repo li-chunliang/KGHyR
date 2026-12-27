@@ -1,0 +1,32 @@
+{
+  "llm": true,
+  "emb": true,
+  "calib": {
+    "questions": 50,
+    "edge_samples": 5328,
+    "positive_rate": 0.4139,
+    "ece_raw": 0.3811,
+    "ece_calibrated": 0.0784,
+    "acc_raw": 0.545,
+    "acc_calibrated": 0.757,
+    "weights": [
+      0.6,
+      -0.156,
+      0.237,
+      0.264,
+      0.219,
+      0.987,
+      -0.449,
+      -0.539
+    ]
+  },
+  "value": {
+    "questions": 100,
+    "states": 3855,
+    "positive_rate": 0.2716,
+    "acc": 0.8612,
+    "brier": 0.1101
+  },
+  "elapsed_s": 62.1,
+  "llm_calls": 50
+}
