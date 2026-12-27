@@ -1,0 +1,133 @@
+{
+  "rows": [
+    {
+      "hop": 2,
+      "budget": 40,
+      "n": 150,
+      "hits1": 5.33,
+      "pool_hit": 100.0,
+      "expansions": 51.6,
+      "ms": 23.1,
+      "abstain": 0.0
+    },
+    {
+      "hop": 2,
+      "budget": 80,
+      "n": 150,
+      "hits1": 4.0,
+      "pool_hit": 100.0,
+      "expansions": 68.7,
+      "ms": 33.4,
+      "abstain": 0.0
+    },
+    {
+      "hop": 2,
+      "budget": 120,
+      "n": 150,
+      "hits1": 4.0,
+      "pool_hit": 100.0,
+      "expansions": 97.8,
+      "ms": 41.8,
+      "abstain": 0.0
+    },
+    {
+      "hop": 2,
+      "budget": 200,
+      "n": 150,
+      "hits1": 4.0,
+      "pool_hit": 100.0,
+      "expansions": 150.7,
+      "ms": 52.0,
+      "abstain": 0.0
+    },
+    {
+      "hop": 2,
+      "budget": 320,
+      "n": 150,
+      "hits1": 3.33,
+      "pool_hit": 100.0,
+      "expansions": 226.2,
+      "ms": 60.3,
+      "abstain": 0.0
+    },
+    {
+      "hop": 2,
+      "budget": 480,
+      "n": 150,
+      "hits1": 4.0,
+      "pool_hit": 100.0,
+      "expansions": 325.0,
+      "ms": 86.3,
+      "abstain": 0.0
+    },
+    {
+      "hop": 3,
+      "budget": 40,
+      "n": 150,
+      "hits1": 24.0,
+      "pool_hit": 85.3,
+      "expansions": 56.3,
+      "ms": 34.1,
+      "abstain": 0.0
+    },
+    {
+      "hop": 3,
+      "budget": 80,
+      "n": 150,
+      "hits1": 19.33,
+      "pool_hit": 97.3,
+      "expansions": 79.5,
+      "ms": 34.0,
+      "abstain": 0.0
+    },
+    {
+      "hop": 3,
+      "budget": 120,
+      "n": 150,
+      "hits1": 19.33,
+      "pool_hit": 98.0,
+      "expansions": 118.8,
+      "ms": 37.1,
+      "abstain": 0.0
+    },
+    {
+      "hop": 3,
+      "budget": 200,
+      "n": 150,
+      "hits1": 18.0,
+      "pool_hit": 98.0,
+      "expansions": 196.3,
+      "ms": 49.1,
+      "abstain": 0.0
+    },
+    {
+      "hop": 3,
+      "budget": 320,
+      "n": 150,
+      "hits1": 20.67,
+      "pool_hit": 98.0,
+      "expansions": 311.2,
+      "ms": 70.9,
+      "abstain": 0.0
+    },
+    {
+      "hop": 3,
+      "budget": 480,
+      "n": 150,
+      "hits1": 20.67,
+      "pool_hit": 100.0,
+      "expansions": 462.9,
+      "ms": 93.0,
+      "abstain": 0.0
+    }
+  ],
+  "budgets": [
+    40,
+    80,
+    120,
+    200,
+    320,
+    480
+  ],
+  "elapsed_s": 95.2
+}

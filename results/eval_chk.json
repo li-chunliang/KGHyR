@@ -1,0 +1,52 @@
+{
+  "config": {
+    "n": 60,
+    "hops": "2",
+    "methods": "kghyr,astar,mcts",
+    "tag": "chk",
+    "budget": 200,
+    "params": ""
+  },
+  "summary": {
+    "kghyr": {
+      "2hop": {
+        "n": 60,
+        "hits1": 10.0,
+        "f1": 5.82,
+        "exp": 148.9,
+        "ms": 63.3,
+        "abstain": 0.0,
+        "conform": 17.28
+      }
+    },
+    "astar": {
+      "2hop": {
+        "n": 60,
+        "hits1": 8.33,
+        "f1": 5.63,
+        "exp": 51.6,
+        "ms": 34.8,
+        "abstain": 0.0,
+        "conform": 16.89
+      }
+    },
+    "mcts": {
+      "2hop": {
+        "n": 60,
+        "hits1": 5.0,
+        "f1": 5.87,
+        "exp": 200,
+        "ms": 25.5,
+        "abstain": 0.0,
+        "conform": 13.3
+      }
+    }
+  },
+  "prior": {
+    "ece_raw": 0.2814,
+    "ece_calibrated": 0.2302,
+    "edges": 277
+  },
+  "elapsed_s": 8.2,
+  "llm_calls": 0
+}
